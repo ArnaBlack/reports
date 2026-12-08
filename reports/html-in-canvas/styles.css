@@ -616,3 +616,21 @@
 #draw-html-element .lead { font-size: 24px; margin-bottom: 16px; }
 
 #slide-20 .control-screenshot img { height: 300px; }
+
+/* HTML overlay and its limitations on one slide. */
+#slide-07 .overlay-comparison { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 16px; }
+#slide-07 .overlay-comparison pre { min-width: 0; padding: 20px; margin: 0; }
+#slide-07 .overlay-comparison pre code { font-size: 15px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+#slide-07 .overlay-limitations { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+#slide-07 .overlay-limitations article { padding: 14px 20px; border: 1px solid #486a61; border-radius: 14px; background: #091815; }
+#slide-07 .overlay-limitations h3 { margin: 0 0 10px; font-size: 25px; color: #7df5d1; }
+#slide-07 .overlay-limitations p { margin: 0; font-size: 21px; }
+#slide-07 .callout { font-size: 23px; }
+
+/* Markup and styles for the same drawable element. */
+#slide-12 .html-css-columns { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; margin-bottom: 20px; }
+#slide-12 .html-css-columns > div { min-width: 0; display: flex; flex-direction: column; }
+#slide-12 .html-css-columns h3 { margin: 0 0 12px; color: #a9dad0; font-size: 23px; }
+#slide-12 .html-css-columns pre { padding: 18px; margin: 0; flex: 1; }
+#slide-12 .html-css-columns pre code { font-size: 14px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+#slide-12 .callout { font-size: 21px; }
