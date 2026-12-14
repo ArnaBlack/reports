@@ -615,8 +615,6 @@
 #draw-html-element .canvas-element-coordinate-diagram img { display: block; width: 100%; height: 190px; }
 #draw-html-element .lead { font-size: 24px; margin-bottom: 16px; }
 
-#slide-20 .control-screenshot img { height: 300px; }
-
 /* HTML overlay and its limitations on one slide. */
 #slide-07 .overlay-comparison { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 16px; }
 #slide-07 .overlay-comparison pre { min-width: 0; padding: 20px; margin: 0; }
