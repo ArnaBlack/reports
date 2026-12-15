@@ -165,7 +165,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     height: 540px;
 }
 
-#title {
+#article {
     width: 420px;
     padding: 20px;
     margin: 0;
@@ -175,11 +175,11 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     background: transparent;
 }
 
-#title strong {
+#article strong {
     color: #8ff5c8;
 }
 
-#title:focus {
+#article:focus {
     outline: 2px dashed #b8ffe3;
     outline-offset: -2px;
 }

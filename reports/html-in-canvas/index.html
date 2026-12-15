@@ -161,14 +161,14 @@ ctx.fillText(&#x27;Встречаемся в браузере&#x27;, 110, 140);<
 	<h2>Подготавливаем HTML и CSS</h2>
 	<div class="html-css-columns">
 <div><h3>HTML</h3><pre><code class="language-html">&lt;canvas id=&quot;poster&quot; content=&quot;drawable&quot;&gt;
-  &lt;article id=&quot;title&quot; drawable
+  &lt;article id=&quot;article&quot; drawable
            contenteditable=&quot;true&quot;
            role=&quot;textbox&quot; aria-multiline=&quot;true&quot;
            aria-label=&quot;Заголовок постера&quot;&gt;
     Встречаемся &lt;strong&gt;в браузере&lt;/strong&gt;
   &lt;/article&gt;
 &lt;/canvas&gt;</code></pre></div>
-<div><h3>CSS</h3><pre><code class="language-css">#title {
+<div><h3>CSS</h3><pre><code class="language-css">#article {
   box-sizing: border-box;
   width: 420px;
   padding: 20px;
@@ -176,7 +176,7 @@ ctx.fillText(&#x27;Встречаемся в браузере&#x27;, 110, 140);<
   color: white;
   overflow-wrap: anywhere;
 }
-#title strong { color: #7df5d1; }</code></pre></div>
+#article strong { color: #7df5d1; }</code></pre></div>
 </div>
 	<p class="callout"><code>content="drawable"</code> — подготовить HTML внутри canvas<br>
 		<code>drawable</code> — отметить элемент для рисования</p>
@@ -203,11 +203,11 @@ canvas.height = Math.round(H * dpr);
     <img class="cover w slide-background" src="../../src/picture/sb-background/image6.jpeg" alt="" aria-hidden="true">
     <div class="eyebrow">02 / Новое API</div>
     <h2>Рисуем HTML на canvas</h2>
-    <pre><code class="language-javascript">// title — HTML-элемент с оформлением и переносами строк
-const title = document.getElementById('title');
+    <pre><code class="language-javascript">// article — HTML-элемент с оформлением и переносами строк
+const article = document.getElementById('article');
 
 // Когда браузер подготовил содержимое:
-ctx.drawElementImage(title, 110, 140);</code></pre>
+ctx.drawElementImage(article, 110, 140);</code></pre>
     <figure class="canvas-element-coordinate-diagram">
         <img src="images/canvas-element-coordinates.svg" alt="Начало координат — верхний левый угол canvas. X направлен вправо, Y вниз. Точка 110, 140 задаёт верхний левый угол HTML-блока, включая отступы вокруг текста.">
     </figure>
@@ -220,13 +220,13 @@ ctx.drawElementImage(title, 110, 140);</code></pre>
 	<div class="eyebrow">02 / Новое API</div>
 	<h2>Первый кадр: ждём paint</h2>
 	<pre><code class="language-javascript">const ctx = canvas.getContext(&#x27;2d&#x27;);
-const title = document.getElementById(&#x27;title&#x27;);
+const article = document.getElementById(&#x27;article&#x27;);
 canvas.addEventListener(&#x27;paint&#x27;, () =&gt; {
   ctx.reset();
   ctx.scale(dpr, dpr);
   ctx.fillStyle = &#x27;#102b26&#x27;;
   ctx.fillRect(0, 0, W, H);
-  ctx.drawElementImage(title, 110, 140);
+  ctx.drawElementImage(article, 110, 140);
 });
 canvas.requestPaint()</code></pre>
 	<div class="slide-footer"><span><a class="source" href="https://github.com/WICG/html-in-canvas" target="_blank"
@@ -252,7 +252,7 @@ canvas.requestPaint()</code></pre>
 	<h2>Меняем ширину — получаем новые размеры</h2>
 	<div class="control-example-columns">
 <pre><code class="language-javascript">widthControl.addEventListener(&#x27;input&#x27;, () =&gt; {
-  title.style.width = `${widthControl.value}px`;
+  article.style.width = `${widthControl.value}px`;
 });
 
 new ResizeObserver(([entry]) =&gt; {
@@ -260,10 +260,10 @@ new ResizeObserver(([entry]) =&gt; {
   boxW = box.inlineSize;
   boxH = box.blockSize;
   canvas.requestPaint();
-}).observe(title);
+}).observe(article);
 
 // В обработчике paint: задаём ширину и высоту
-ctx.drawElementImage(title, 110, 140, boxW, boxH);</code></pre>
+ctx.drawElementImage(article, 110, 140, boxW, boxH);</code></pre>
     <figure class="control-screenshot">
         <img src="./images/control-width.png" alt="Изменение ширины блока">
         <figcaption>Изменение ширины блока</figcaption>
@@ -312,7 +312,7 @@ xControl.addEventListener(&#x27;input&#x27;, () =&gt; {
 	<h2>Как взаимодействовать с текстом на canvas</h2>
 	<div class="control-example-columns">
 <pre><code class="language-javascript">// Положение и поворот учитываются при рисовании
-ctx.drawElementImage(title, 110, 140, boxW, boxH);</code></pre>
+ctx.drawElementImage(article, 110, 140, boxW, boxH);</code></pre>
     <figure class="control-screenshot geometry-preview">
         <img src="images/element-hit-area.svg" alt="HTML-блок с пунктирной областью нажатия.">
         <figcaption>Пунктир — область нажатия, а не рамка текста</figcaption>
@@ -340,11 +340,11 @@ ctx.drawElementImage(title, 110, 140, boxW, boxH);</code></pre>
 	<div class="eyebrow">04 / Взаимодействие и границы</div>
 	<h2>Один элемент — два изображения</h2>
 	<div class="control-example-columns">
-<pre><code class="language-javascript">ctx.drawElementImage(title, x, y, boxW, boxH);
+<pre><code class="language-javascript">ctx.drawElementImage(article, x, y, boxW, boxH);
 // ① Обновляем изображение и геометрию
 
 // ② Копия без изменения геометрии:
-ctx.drawElementImage(title, 600, 40, 200, 100, {
+ctx.drawElementImage(article, 600, 40, 200, 100, {
   preserveElementGeometry: true
 });</code></pre>
     <figure class="control-screenshot geometry-preview">
@@ -372,11 +372,11 @@ ctx.drawElementImage(title, 600, 40, 200, 100, {
 																					  alt="" aria-hidden="true">
 	<div class="eyebrow">04 / Взаимодействие и границы</div>
 	<h2>HTML-элемент сохраняет свои события</h2>
-	<pre><code class="language-javascript">const title = document.getElementById(&#x27;title&#x27;);
+	<pre><code class="language-javascript">const article = document.getElementById(&#x27;article&#x27;);
 const textarea = document.getElementById(&#x27;copy&#x27;);
 
-title.addEventListener(&#x27;input&#x27;, () =&gt; {
-  textarea.value = title.textContent;
+article.addEventListener(&#x27;input&#x27;, () =&gt; {
+  textarea.value = article.textContent;
 });</code></pre>
 	<p class="callout">Редактируем article на постере → обновляем textarea слева</p>
 	<div class="slide-footer"><span></span><span>21 / 42</span></div>
@@ -387,8 +387,8 @@ title.addEventListener(&#x27;input&#x27;, () =&gt; {
 	<div class="eyebrow">04 / Взаимодействие и границы</div>
 	<h2>Ошибка: менять DOM внутри paint</h2>
 	<pre><code class="language-javascript">canvas.addEventListener(&#x27;paint&#x27;, () =&gt; {
-  title.textContent = &#x27;Новый текст&#x27;;
-  ctx.drawElementImage(title, 0, 0, boxW, boxH);
+  article.textContent = &#x27;Новый текст&#x27;;
+  ctx.drawElementImage(article, 0, 0, boxW, boxH);
   // 👆 Использует снимок, сделанный до вызова paint
 });</code></pre>
 	<p class="callout">Изменения DOM применятся только на следующем кадре</p>
@@ -400,7 +400,7 @@ title.addEventListener(&#x27;input&#x27;, () =&gt; {
 		class="cover w slide-background" src="../../src/picture/sb-background/image33.jpeg" alt="" aria-hidden="true">
 	<div class="eyebrow">04 / Взаимодействие и границы</div>
 	<h2>Перекрытие: проверяем два результата</h2>
-	<pre><code class="language-javascript">ctx.drawElementImage(title, x, y, boxW, boxH);
+	<pre><code class="language-javascript">ctx.drawElementImage(article, x, y, boxW, boxH);
 ctx.fillStyle = &#x27;#fa977b&#x27;;
 ctx.fillRect(360, 190, 240, 90);
 
@@ -424,7 +424,7 @@ ctx.fillRect(360, 190, 240, 90);
 		class="cover w slide-background" src="../../src/picture/sb-background/image33.jpeg" alt="" aria-hidden="true">
 	<div class="eyebrow">04 / Взаимодействие и границы</div>
 	<h2>Ограничение области ввода задаётся отдельно</h2>
-	<pre><code class="language-javascript">canvas.updateElementGeometry(title, {
+	<pre><code class="language-javascript">canvas.updateElementGeometry(article, {
   canvasClip: { x: 0, y: 0, width: 200, height: 100 },
   preserveHitTestOrder: true
 });
@@ -591,7 +591,7 @@ const jsDuration = performance.now() - start;
 	<div class="eyebrow">06 / Производительность</div>
 	<h2>Что можно перенести в worker</h2>
 	<div class="worker-example"><div><h3>1. Основной поток: передаём изображение HTML-блока</h3><pre><code class="language-javascript">// Внутри обработчика paint
-const snapshot = canvas.captureElementImage(title);
+const snapshot = canvas.captureElementImage(article);
 worker.postMessage({ snapshot }, [snapshot]);</code></pre></div><div><h3>2. Worker: рисуем полученное изображение</h3><pre><code class="language-javascript">// ctx — контекст OffscreenCanvas* в worker
 self.onmessage = ({ data }) =&gt; {
   ctx.drawElementImage(data.snapshot, 0, 0);

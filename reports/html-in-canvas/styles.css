@@ -368,6 +368,8 @@
 }
 .slide .control-example-columns pre { margin: 0; padding: 20px; }
 .slide .control-example-columns pre code { font-size: 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
+#slide-17 .control-example-columns,
+#slide-23 .control-example-columns { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); }
 .slide .control-screenshot { margin: 0; min-width: 0; }
 .slide .control-screenshot img {
     display: block;

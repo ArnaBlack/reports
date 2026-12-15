@@ -1,7 +1,7 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const canvas = $('poster');
-const title = $('title');
+const article = $('article');
 const ctx = canvas.getContext('2d');
 const W = 960, H = 540;
 const viewport = document.querySelector('.viewport');
@@ -58,7 +58,7 @@ function render() {
   ctx.save();
   ctx.translate(scene.x,scene.y);
   ctx.rotate(scene.angle*Math.PI/180);
-  ctx.drawElementImage(title,0,0,boxW,boxH);
+  ctx.drawElementImage(article,0,0,boxW,boxH);
   ctx.restore();
   if (scene.occlusion) {
     ctx.fillStyle = '#ec9e7d';
@@ -101,13 +101,13 @@ new ResizeObserver(([entry]) => {
   boxW = box.inlineSize; boxH = box.blockSize;
   requestFrame();
 
-}).observe(title);
+}).observe(article);
 for (const name of ['width','x','y','angle']) {
   $(name).addEventListener('input', () => {
     const value = Number($(name).value);
     $(name+'-value').value = String(value);
     if (name === 'width') {
-      title.style.width = `${value}px`;
+      article.style.width = `${value}px`;
       $('fallback-text').style.width = `${value}px`;
     } else scene[name] = value;
     requestFrame();
@@ -116,12 +116,12 @@ for (const name of ['width','x','y','angle']) {
 
 // Safe text insertion; no untrusted HTML is parsed.
 $('copy').addEventListener('input', () => {
-  title.textContent = $('copy').value;
+  article.textContent = $('copy').value;
   $('fallback-text').textContent = $('copy').value;
   requestFrame();
 });
 
-title.addEventListener('input', () => { $('copy').value = title.textContent; });
+article.addEventListener('input', () => { $('copy').value = article.textContent; });
 
 $('occlusion').addEventListener('change', () => {
   scene.occlusion = $('occlusion').checked;
@@ -129,29 +129,29 @@ $('occlusion').addEventListener('change', () => {
 });
 
 $('focus').addEventListener('click', () => {
-  title.focus();
+  article.focus();
   message.textContent = 'Попробуйте ввод, выделение, Tab и клик по перекрытому участку.';
 });
 
 $('export').addEventListener('click', () => {
   if (!native) return;
-  title.blur();
+  article.blur();
   exportPending = true;
   $('export').disabled = true;
   requestFrame();
 });
 
 $('reset').addEventListener('click', () => {
-  title.replaceChildren('Встречаемся ');
+  article.replaceChildren('Встречаемся ');
   const strong = document.createElement('strong');
-  strong.textContent = 'в браузере'; title.append(strong);
-  $('copy').value = title.textContent;
+  strong.textContent = 'в браузере'; article.append(strong);
+  $('copy').value = article.textContent;
   for (const [name,value] of Object.entries({width:420,x:110,y:140,angle:0})) {
     $(name).value = String(value);
     $(name).dispatchEvent(new Event('input'));
   }
   scene.occlusion = false; $('occlusion').checked = false;
-  $('fallback-text').textContent = title.textContent;
+  $('fallback-text').textContent = article.textContent;
   message.textContent = ''; requestFrame();
 });
 
