@@ -486,21 +486,40 @@ canvas.addEventListener('paint', () => {
         <article class="api-method-card">
             <div class="api-method-label">01 / WebGL</div>
             <h3>HTML → текстура</h3>
-            <pre><code class="nohighlight"><span class="api-method-name">texElementSubImage2D</span><span class="api-method-punctuation">(…)</span></code></pre>
+            <pre><code class="language-javascript">gl.bindTexture(
+  gl.TEXTURE_2D, texture
+);
+
+gl.texElementSubImage2D(
+  gl.TEXTURE_2D, 0, 0, 0,
+  article
+);</code></pre>
             <p>Обновляет текстуру WebGL изображением HTML&#8209;элемента</p>
         </article>
         <article class="api-method-card">
             <div class="api-method-label">02 / WebGPU</div>
             <h3>HTML → текстура</h3>
-            <pre><code class="nohighlight"><span class="api-method-name">drawElementImageToTexture</span><span class="api-method-punctuation">(…)</span></code></pre>
+            <pre><code class="language-javascript">const target = { texture };
+
+device.queue
+  .drawElementImageToTexture(
+    { source: article },
+    target
+  );</code></pre>
             <p>Рисует изображение HTML&#8209;элемента в текстуру WebGPU</p>
         </article>
         <article class="api-method-card">
             <div class="api-method-label">03 / Геометрия</div>
             <h3>Положение и размеры</h3>
-            <pre><code class="nohighlight"><span class="api-method-object">canvas</span><span class="api-method-punctuation">.</span>
-<span class="api-method-name">updateElementGeometry</span><span class="api-method-punctuation">(…)</span></code></pre>
-            <p>Сообщает браузеру новое положение и размеры HTML&#8209;элемента</p>
+            <pre><code class="language-javascript">const matrix = new DOMMatrix()
+  .translate(110, 140)
+  .scale(0.5);
+
+canvas.updateElementGeometry(
+  article,
+  { canvasTransform: matrix }
+);</code></pre>
+            <p>Сообщает браузеру положение и размеры HTML&#8209;элемента</p>
         </article>
     </div>
     <div class="slide-footer"><span><a class="source" href="https://github.com/WICG/html-in-canvas" target="_blank" rel="noopener">WICG · актуальный explainer</a></span>
