@@ -220,6 +220,47 @@
     font-style: normal;
 }
 
+#nested-drawable h2 { margin-bottom: 16px; }
+#nested-drawable p { line-height: 1.3; }
+#nested-drawable p code { font: 20px 'PT Mono', monospace; }
+#nested-drawable p:not(.callout) { color: #c7dcd8; margin-bottom: 24px; }
+#nested-drawable .callout { margin: 27px 0 0; line-height: 1.35; }
+#nested-drawable .callout code { font-size: 19px; }
+
+.snapshot-examples {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.snapshot-examples figure {
+    margin: 0;
+    border: 1px solid #416458;
+    border-radius: 14px;
+    background: #0a211d;
+    overflow: hidden;
+}
+
+.snapshot-examples pre {
+    margin: 0;
+    padding: 17px 19px;
+    border: 0;
+    border-bottom: 1px solid #416458;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.snapshot-examples pre code.hljs { font-size: 17px; line-height: 1.6; }
+.snapshot-examples img { display: block; width: 100%; }
+.snapshot-examples .hljs-attr { color: #7df5d1; }
+.snapshot-examples figure:last-child .hljs-tag:nth-child(2) .hljs-attr,
+#slide-23 .article-example .hljs-tag:nth-child(2) .hljs-attr:nth-child(5) {
+    background: #53331e;
+    color: #ffd2af;
+    outline: 2px solid #53331e;
+    border-radius: 2px;
+}
+
 .split {
     display: grid;
     grid-template-columns:1.2fr 1fr;
@@ -437,7 +478,40 @@
     white-space: nowrap;
 }
 
-#slide-23 .geometry-preview img { height: 280px; }
+#slide-23 .article-example { display: grid; gap: 16px; }
+#slide-23 .geometry-preview img { box-sizing: border-box; height: 280px; }
+
+#keyboard-navigation h2 { margin-bottom: 16px; }
+.tab-example {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-bottom: 28px;
+}
+.tab-example > div { display: grid; grid-template-rows: auto 1fr; }
+.tab-example h3 { margin: 0 0 12px; color: #a9dad0; font-size: 23px; }
+.tab-example pre { display: grid; align-content: center; padding: 20px; margin: 0; }
+.tab-example pre code.hljs { font-size: 18px; line-height: 1.65; }
+.tab-example .hljs-attr { color: #7df5d1; }
+.tab-example .tab-sequence {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 6px 0;
+    background: #091815;
+    border: 1px solid #3b504a;
+    border-radius: 14px;
+}
+.tab-example .tab-sequence li { margin: 0; display: flex; align-items: center; justify-content: center; }
+.tab-sequence li::before {
+    position: static;
+    transform: none;
+    width: 30px;
+    text-align: left;
+    font-size: 21px;
+    opacity: 1;
+}
+.tab-sequence img { display: block; width: 328px; }
 
 /* Three distinct API responsibilities, with readable method names. */
 #webgl-webgpu-methods .api-method-cards {

@@ -10,6 +10,8 @@
 - [Chrome · коллекция демо](https://chrome.dev/html-in-canvas/)
 - [Chrome · OffscreenCanvas и worker](https://chrome.dev/html-in-canvas/demos/offscreen-html-in-canvas.html)
 - [Chrome · интерактивная HTML-форма](https://chrome.dev/html-in-canvas/demos/text-input.html)
+- [MDN · contenteditable и навигация с клавиатуры](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/contenteditable)
+- [W3C · порядок перехода по Tab](https://www.w3.org/WAI/WCAG22/Techniques/general/G59)
 
 - [MDN · совместимость drawElementImage](https://github.com/mdn/browser-compat-data/blob/main/api/CanvasRenderingContext2D.json)
 
