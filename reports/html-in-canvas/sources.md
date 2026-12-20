@@ -12,6 +12,8 @@
 - [Chrome · интерактивная HTML-форма](https://chrome.dev/html-in-canvas/demos/text-input.html)
 - [MDN · contenteditable и навигация с клавиатуры](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/contenteditable)
 - [W3C · порядок перехода по Tab](https://www.w3.org/WAI/WCAG22/Techniques/general/G59)
+- [three-html-render · полифил для HTML-in-Canvas](https://github.com/repalash/three-html-render)
+- [html2canvas · как библиотека рисует HTML на холсте](https://html2canvas.hertzen.com/documentation)
 
 - [MDN · совместимость drawElementImage](https://github.com/mdn/browser-compat-data/blob/main/api/CanvasRenderingContext2D.json)
 
