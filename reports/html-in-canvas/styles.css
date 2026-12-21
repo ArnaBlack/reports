@@ -455,7 +455,7 @@
 /* Frame for the poster demo video, matching the code blocks. */
 .video-frame {
     box-sizing: border-box;
-    height: 420px;
+    height: 470px;
     background: #091815;
     border: 1px solid #3b504a;
     border-radius: 14px;
