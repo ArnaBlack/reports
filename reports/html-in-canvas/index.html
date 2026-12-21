@@ -252,7 +252,8 @@ canvas.addEventListener(&#x27;paint&#x27;, () =&gt; {
   ctx.scale(dpr, dpr);
   ctx.fillStyle = &#x27;#102b26&#x27;;
   ctx.fillRect(0, 0, W, H);
-  ctx.drawElementImage(article, 110, 140);
+  // boxW и boxH — ширина и высота article в CSS-пикселях
+  ctx.drawElementImage(article, 110, 140, boxW, boxH);
 });
 canvas.requestPaint()</code></pre>
 	<div class="slide-footer"><span><a class="source" href="https://github.com/WICG/html-in-canvas" target="_blank"
