@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2172 724">
+  <style>
+    use {
+      animation: twinkle 4.7s ease-in-out infinite alternate;
+    }
+    use:nth-of-type(2n) { animation-duration: 3.2s; }
+    use:nth-of-type(3n) { animation-duration: 5.6s; }
+    use:nth-of-type(4n+1) { animation-delay: -2s; }
+    use:nth-of-type(4n+2) { animation-delay: -4s; }
+    use:nth-of-type(4n+3) { animation-delay: -7s; }
+    @keyframes twinkle {
+      0%, 15% { opacity: 0; }
+      85%, 100% { opacity: 1; }
+    }
+  </style>
+  <defs>
+    <radialGradient id="glow">
+      <stop stop-color="white"/>
+      <stop offset=".22" stop-color="#a3e3fa" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#75aaf0" stop-opacity="0"/>
+    </radialGradient>
+    <g id="star">
+      <circle r="15" fill="url(#glow)"/>
+      <path d="M0-10 1.4-1.4 8 0 1.4 1.4 0 10-1.4 1.4-8 0-1.4-1.4Z" fill="white"/>
+    </g>
+  </defs>
+  <!-- Координаты звёзд на фоне sky-night.webp -->
+  <use href="#star" x="55" y="65"/>
+  <use href="#star" x="84" y="563"/>
+  <use href="#star" x="1150" y="23"/>
+  <use href="#star" x="1243" y="78"/>
+  <use href="#star" x="1328" y="241"/>
+  <use href="#star" x="1346" y="406"/>
+  <use href="#star" x="1376" y="267"/>
+  <use href="#star" x="1457" y="65"/>
+  <use href="#star" x="1460" y="220"/>
+  <use href="#star" x="1532" y="29"/>
+  <use href="#star" x="1574" y="168"/>
+  <use href="#star" x="1665" y="23"/>
+  <use href="#star" x="1704" y="54"/>
+  <use href="#star" x="1717" y="180"/>
+</svg>

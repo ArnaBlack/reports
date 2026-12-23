@@ -1,14 +1,74 @@
 .post-list {
     display: grid;
-    padding-block-start: var(--spacing-28);
-    gap: var(--spacing-28);
-    list-style: none;
-
-    @media (width >= 768px) {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+    gap: 26px;
 }
 
-.post-item {
+blog-post-card, .card {
+    display: flex;
+    flex-direction: column;
     height: 100%;
+}
+
+.card {
+    background: var(--surface);
+    border-radius: 22px;
+    border: 1px solid var(--line);
+    overflow: hidden;
+    box-shadow: 0 6px 24px #0c396109;
+}
+
+.image-container {
+    aspect-ratio: 2.36;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+}
+
+.image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: clamp(20px, 2vw, 28px);
+}
+
+.date-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--secondary);
+}
+
+.calendar-icon { width: 16px; }
+
+.title {
+    font-size: clamp(22px, 2vw, 26px);
+    line-height: 1.23;
+    margin-block: 12px;
+    text-wrap: pretty;
+}
+
+.excerpt {
+    color: var(--secondary);
+    margin-bottom: 24px;
+}
+
+.links-container { margin-top: auto; }
+
+.card .link {
+    color: var(--link-text);
+    border: 0;
+    background: var(--tint);
+}
+
+.card .link:hover {
+    color: var(--button-text);
+    background: var(--morning);
 }
